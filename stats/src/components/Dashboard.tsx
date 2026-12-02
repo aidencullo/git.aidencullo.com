@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import '../App.css';
 import { useCommits, type SourceStats } from '../hooks/useCommits';
 
@@ -42,6 +42,40 @@ function formatDay(date: string) {
 
 function githubDayUrl(date: string) {
   return `https://github.com/aidencullo?tab=overview&from=${date}&to=${date}`;
+}
+
+const LOADING_LINES = [
+  'Counting commits…',
+  'Polishing the green squares…',
+  'Asking GitHub nicely…',
+  'Herding commits into a chart…',
+  'Warming up the robots…',
+];
+
+function LoadingScreen() {
+  const [line, setLine] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setLine((v) => (v + 1) % LOADING_LINES.length);
+    }, 1200);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="loading-screen" role="status" aria-live="polite">
+      <div className="loading-bars" aria-hidden="true">
+        {[0, 1, 2, 3, 4, 5, 6].map((n) => (
+          <span
+            key={n}
+            className="loading-bar"
+            style={{ animationDelay: `${n * 0.12}s` }}
+          />
+        ))}
+      </div>
+      <p className="loading-text">{LOADING_LINES[line]}</p>
+    </div>
+  );
 }
 
 function SourceChart({ title, stats }: { title: string; stats: SourceStats }) {
@@ -144,7 +178,7 @@ function SourceChart({ title, stats }: { title: string; stats: SourceStats }) {
 export default function Dashboard() {
   const { github, loading, error } = useCommits();
 
-  if (loading) return <div className="loading">fetching commits…</div>;
+  if (loading) return <LoadingScreen />;
   if (error) return <div className="error">{error}</div>;
 
   const dateLabel = github.todayDate

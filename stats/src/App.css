@@ -245,3 +245,37 @@ h1, h2 {
   color: #848d97;
   font-size: 0.9rem;
 }
+
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 0;
+  color: #848d97;
+  font-size: 0.9rem;
+}
+
+.loading-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 48px;
+}
+
+.loading-bar {
+  width: 10px;
+  height: 20%;
+  background: #161b22;
+  border-radius: 2px 2px 0 0;
+  animation: loading-bounce 1s ease-in-out infinite;
+}
+
+@keyframes loading-bounce {
+  0%, 100% { height: 20%; background: #161b22; }
+  50% { height: 100%; background: #39d353; }
+}
+
+.loading-text {
+  margin: 0;
+}
