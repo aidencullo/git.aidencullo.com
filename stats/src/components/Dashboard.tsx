@@ -230,13 +230,7 @@ function SourceChart({ title, stats }: { title: string; stats: SourceStats }) {
         )}
         <p className="fun-fact">
           <strong>{stats.total30} commits in 30 days</strong> — about{' '}
-          {stats.avgPerDay.toFixed(1)} a day, active on {stats.activeDays} of
-          the last 30 days.
-        </p>
-        <p className="fun-fact">
-          <strong>Longest streak: {stats.longestStreak} day
-          {stats.longestStreak !== 1 ? 's' : ''}</strong> in a row with at
-          least one commit.
+          {stats.avgPerDay.toFixed(1)} a day.
         </p>
       </div>
     </section>
