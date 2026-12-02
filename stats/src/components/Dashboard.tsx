@@ -45,12 +45,35 @@ function githubDayUrl(date: string) {
 }
 
 const LOADING_LINES = [
-  'Counting commits…',
-  'Polishing the green squares…',
-  'Asking GitHub nicely…',
-  'Herding commits into a chart…',
-  'Warming up the robots…',
+  'The koi are counting your commits…',
+  'Just keep swimming through your GitHub history…',
+  'Fishing for commits…',
+  'These fish have seen 55 commits in a day. Impressive.',
+  'No koi were harmed fetching these commits.',
+  'Koi pond loading… please hold your applause.',
 ];
+
+function KoiFish({
+  body = '#f97316',
+  patch = '#fff7ed',
+  tail = '#fb923c',
+}: {
+  body?: string;
+  patch?: string;
+  tail?: string;
+}) {
+  return (
+    <svg viewBox="0 0 120 48" width="96" height="38" aria-hidden="true">
+      <path d="M30 24 L4 8 L12 24 L4 40 Z" fill={tail} />
+      <ellipse cx="64" cy="24" rx="36" ry="15" fill={body} />
+      <ellipse cx="56" cy="22" rx="13" ry="8" fill={patch} />
+      <ellipse cx="80" cy="28" rx="8" ry="5" fill={patch} opacity="0.85" />
+      <path d="M56 11 Q64 2 72 11 Z" fill={tail} />
+      <circle cx="88" cy="20" r="2.5" fill="#0d1117" />
+      <path d="M92 28 Q96 30 98 26" stroke="#0d1117" strokeWidth="1.2" fill="none" />
+    </svg>
+  );
+}
 
 function LoadingScreen() {
   const [line, setLine] = useState(0);
@@ -58,20 +81,22 @@ function LoadingScreen() {
   useEffect(() => {
     const timer = setInterval(() => {
       setLine((v) => (v + 1) % LOADING_LINES.length);
-    }, 1200);
+    }, 1800);
     return () => clearInterval(timer);
   }, []);
 
   return (
     <div className="loading-screen" role="status" aria-live="polite">
-      <div className="loading-bars" aria-hidden="true">
-        {[0, 1, 2, 3, 4, 5, 6].map((n) => (
-          <span
-            key={n}
-            className="loading-bar"
-            style={{ animationDelay: `${n * 0.12}s` }}
-          />
-        ))}
+      <div className="koi-pond" aria-hidden="true">
+        <span className="koi koi-one">
+          <KoiFish />
+        </span>
+        <span className="koi koi-two">
+          <KoiFish body="#fff7ed" patch="#f97316" tail="#fda4af" />
+        </span>
+        <span className="bubble bubble-one" />
+        <span className="bubble bubble-two" />
+        <span className="bubble bubble-three" />
       </div>
       <p className="loading-text">{LOADING_LINES[line]}</p>
     </div>

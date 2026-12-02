@@ -256,24 +256,72 @@ h1, h2 {
   font-size: 0.9rem;
 }
 
-.loading-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  height: 48px;
+.koi-pond {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 110px;
+  overflow: hidden;
+  border: 1px solid #21262d;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #0f2419 0%, #0d1117 100%);
 }
 
-.loading-bar {
-  width: 10px;
-  height: 20%;
-  background: #161b22;
-  border-radius: 2px 2px 0 0;
-  animation: loading-bounce 1s ease-in-out infinite;
+.koi {
+  position: absolute;
+  display: block;
+  animation: koi-swim 7s linear infinite;
 }
 
-@keyframes loading-bounce {
-  0%, 100% { height: 20%; background: #161b22; }
-  50% { height: 100%; background: #39d353; }
+.koi svg {
+  display: block;
+  animation: koi-wiggle 0.9s ease-in-out infinite alternate;
+}
+
+.koi-one {
+  top: 18px;
+}
+
+.koi-two {
+  top: 60px;
+  animation-duration: 11s;
+  animation-delay: -5s;
+}
+
+.koi-two svg {
+  width: 68px;
+  height: 27px;
+}
+
+@keyframes koi-swim {
+  from { left: -120px; }
+  to { left: 100%; }
+}
+
+@keyframes koi-wiggle {
+  from { transform: rotate(-4deg) translateY(0); }
+  to { transform: rotate(4deg) translateY(-3px); }
+}
+
+.bubble {
+  position: absolute;
+  bottom: 8px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #39d353;
+  border-radius: 50%;
+  opacity: 0;
+  animation: bubble-rise 3s ease-in infinite;
+}
+
+.bubble-one { left: 22%; }
+.bubble-two { left: 48%; width: 4px; height: 4px; animation-delay: 1s; }
+.bubble-three { left: 72%; width: 8px; height: 8px; animation-delay: 2s; }
+
+@keyframes bubble-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 0.7; }
+  100% { transform: translateY(-80px); opacity: 0; }
 }
 
 .loading-text {
