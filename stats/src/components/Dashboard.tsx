@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react';
 import '../App.css';
 import { useCommits, type SourceStats } from '../hooks/useCommits';
 
@@ -30,8 +31,23 @@ function CalendarIcon() {
   );
 }
 
+function formatDay(date: string) {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+function githubDayUrl(date: string) {
+  return `https://github.com/aidencullo?tab=overview&from=${date}&to=${date}`;
+}
+
 function SourceChart({ title, stats }: { title: string; stats: SourceStats }) {
   const max = Math.max(...stats.daily.map(d => d.count), 1);
+  const [activeDate, setActiveDate] = useState<string | null>(null);
+  const pointerRef = useRef<string | null>(null);
 
   return (
     <section className="section">
@@ -42,18 +58,67 @@ function SourceChart({ title, stats }: { title: string; stats: SourceStats }) {
       </div>
 
       <div className="chart">
-        {stats.daily.map(({ date, count }) => (
-          <div key={date} className="bar-wrap" title={`${date}: ${count}`}>
+        {stats.daily.map(({ date, count }) => {
+          const label = formatDay(date);
+          const countLabel = `${count} commit${count !== 1 ? 's' : ''}`;
+          const isActive = activeDate === date;
+          return (
             <div
-              className={[
-                'bar',
-                count === 0 ? 'empty' : '',
-                date === stats.todayDate ? 'today' : '',
-              ].join(' ')}
-              style={{ height: count === 0 ? '3px' : `${(count / max) * 100}%` }}
-            />
-          </div>
-        ))}
+              key={date}
+              className="bar-wrap"
+              role="button"
+              tabIndex={0}
+              aria-label={`${label}: ${countLabel} — view on GitHub`}
+              aria-expanded={isActive}
+              onPointerDown={(e) => {
+                pointerRef.current = e.pointerType;
+              }}
+              onMouseEnter={() => setActiveDate(date)}
+              onMouseLeave={() => setActiveDate(null)}
+              onFocus={() => setActiveDate(date)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                  setActiveDate(null);
+                }
+              }}
+              onClick={() => {
+                if (pointerRef.current === 'mouse') {
+                  window.open(githubDayUrl(date), '_blank', 'noopener,noreferrer');
+                } else {
+                  setActiveDate(isActive ? null : date);
+                }
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setActiveDate(isActive ? null : date);
+                }
+              }}
+            >
+              <div
+                className={[
+                  'bar',
+                  count === 0 ? 'empty' : '',
+                  date === stats.todayDate ? 'today' : '',
+                ].join(' ')}
+                style={{ height: count === 0 ? '3px' : `${(count / max) * 100}%` }}
+              />
+              {isActive && (
+                <span className="tooltip" role="tooltip">
+                  <span>{label} — {countLabel}</span>
+                  <a
+                    href={githubDayUrl(date)}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    View on GitHub ↗
+                  </a>
+                </span>
+              )}
+            </div>
+          );
+        })}
       </div>
 
       <div className="divider" />

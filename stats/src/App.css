@@ -140,17 +140,24 @@ h1, h2 {
   gap: 3px;
   height: 72px;
   margin-bottom: 2rem;
+  overflow: visible;
 }
 
 .bar-wrap {
+  position: relative;
   flex: 1;
   height: 100%;
   display: flex;
   align-items: flex-end;
-  cursor: default;
+  cursor: pointer;
 }
 
 .bar-wrap:hover .bar { background: #56d364; }
+
+.bar-wrap:focus-visible {
+  outline: 2px solid #39d353;
+  outline-offset: 2px;
+}
 
 .bar {
   width: 100%;
@@ -162,6 +169,47 @@ h1, h2 {
 
 .bar.empty { background: #161b22; }
 .bar.today { background: #39d353; }
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: #e6edf3;
+  white-space: nowrap;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.tooltip a {
+  color: #39d353;
+  font-size: 0.7rem;
+  text-decoration: none;
+}
+
+.tooltip a:hover {
+  text-decoration: underline;
+}
+
+.bar-wrap:first-child .tooltip {
+  left: 0;
+  transform: none;
+}
+
+.bar-wrap:last-child .tooltip {
+  left: auto;
+  right: 0;
+  transform: none;
+}
 
 .divider {
   height: 1px;
