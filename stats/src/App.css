@@ -242,32 +242,41 @@ h1, h2 {
 }
 
 .fun-facts {
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid #21262d;
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px solid #238636;
+  border-radius: 8px;
+  background: #0d1117;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
 .fun-facts h3 {
-  font-size: 0.75rem;
+  font-size: 0.62rem;
   font-weight: 500;
-  color: #848d97;
+  color: #39d353;
   margin: 0 0 0.25rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .fun-fact {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   line-height: 1.5;
   color: #8b949e;
 }
 
+.fun-fact::before {
+  content: "› ";
+  color: #39d353;
+  font-weight: 700;
+}
+
 .fun-fact strong {
-  color: #e6edf3;
+  color: #39d353;
   font-weight: 600;
 }
 
