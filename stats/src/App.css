@@ -241,6 +241,36 @@ h1, h2 {
   letter-spacing: 0.05em;
 }
 
+.fun-facts {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #21262d;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fun-facts h3 {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #848d97;
+  margin: 0 0 0.25rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.fun-fact {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #8b949e;
+}
+
+.fun-fact strong {
+  color: #e6edf3;
+  font-weight: 600;
+}
+
 .loading, .error {
   color: #848d97;
   font-size: 0.9rem;

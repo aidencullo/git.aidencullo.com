@@ -196,6 +196,49 @@ function SourceChart({ title, stats }: { title: string; stats: SourceStats }) {
           <span className="stat-label">day streak</span>
         </div>
       </div>
+
+      <div className="fun-facts">
+        <h3>Fun facts</h3>
+        <p className="fun-fact">
+          {stats.weekChangePct === null ? (
+            <>
+              <strong>Fresh start</strong> — no commits the previous 7 days,{' '}
+              {stats.thisWeek} in the last 7.
+            </>
+          ) : stats.weekChangePct === 0 ? (
+            <>
+              <strong>Steady</strong> — exactly the same as the previous 7 days
+              ({stats.thisWeek} commits).
+            </>
+          ) : (
+            <>
+              <strong>
+                {stats.weekChangePct > 0 ? '↑' : '↓'}{' '}
+                {Math.abs(Math.round(stats.weekChangePct))}%
+              </strong>{' '}
+              {stats.weekChangePct > 0 ? 'up' : 'down'} vs the previous 7 days
+              ({stats.lastWeek} commits).
+            </>
+          )}
+        </p>
+        {stats.busiestDate && (
+          <p className="fun-fact">
+            <strong>Biggest day: {formatDay(stats.busiestDate)}</strong> —{' '}
+            {stats.busiestCount} commit{stats.busiestCount !== 1 ? 's' : ''} in
+            one day.
+          </p>
+        )}
+        <p className="fun-fact">
+          <strong>{stats.total30} commits in 30 days</strong> — about{' '}
+          {stats.avgPerDay.toFixed(1)} a day, active on {stats.activeDays} of
+          the last 30 days.
+        </p>
+        <p className="fun-fact">
+          <strong>Longest streak: {stats.longestStreak} day
+          {stats.longestStreak !== 1 ? 's' : ''}</strong> in a row with at
+          least one commit.
+        </p>
+      </div>
     </section>
   );
 }

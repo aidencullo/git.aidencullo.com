@@ -19,6 +19,14 @@ export interface SourceStats {
   thisWeek: number;
   thisMonth: number;
   streak: number;
+  lastWeek: number;
+  weekChangePct: number | null;
+  total30: number;
+  avgPerDay: number;
+  activeDays: number;
+  longestStreak: number;
+  busiestDate: string;
+  busiestCount: number;
 }
 
 export interface CommitStats {
@@ -34,6 +42,14 @@ const EMPTY_STATS: SourceStats = {
   thisWeek: 0,
   thisMonth: 0,
   streak: 0,
+  lastWeek: 0,
+  weekChangePct: null,
+  total30: 0,
+  avgPerDay: 0,
+  activeDays: 0,
+  longestStreak: 0,
+  busiestDate: '',
+  busiestCount: 0,
 };
 
 const LIVE_API_URL = import.meta.env.VITE_CONTRIBUTIONS_API_URL as string | undefined;
@@ -64,6 +80,9 @@ function summarize(counts: Record<string, number> | undefined): SourceStats {
   const todayDate = dates[dates.length - 1];
   const today = map.get(todayDate) ?? 0;
   const thisWeek = daily.slice(-7).reduce((s, d) => s + d.count, 0);
+  const lastWeek = daily.slice(-14, -7).reduce((s, d) => s + d.count, 0);
+  const weekChangePct =
+    lastWeek > 0 ? ((thisWeek - lastWeek) / lastWeek) * 100 : null;
   const currentMonth = todayDate.slice(0, 7);
   const thisMonth = daily
     .filter(d => d.date.startsWith(currentMonth))
@@ -77,7 +96,38 @@ function summarize(counts: Record<string, number> | undefined): SourceStats {
     else break;
   }
 
-  return { daily, today, todayDate, thisWeek, thisMonth, streak };
+  const total30 = daily.reduce((s, d) => s + d.count, 0);
+  const avgPerDay = daily.length > 0 ? total30 / daily.length : 0;
+  const activeDays = daily.filter(d => d.count > 0).length;
+
+  let longestStreak = 0;
+  let run = 0;
+  for (const d of daily) {
+    run = d.count > 0 ? run + 1 : 0;
+    if (run > longestStreak) longestStreak = run;
+  }
+
+  const busiest = daily.reduce(
+    (best, d) => (d.count > best.count ? d : best),
+    daily[0],
+  );
+
+  return {
+    daily,
+    today,
+    todayDate,
+    thisWeek,
+    thisMonth,
+    streak,
+    lastWeek,
+    weekChangePct,
+    total30,
+    avgPerDay,
+    activeDays,
+    longestStreak,
+    busiestDate: busiest.date,
+    busiestCount: busiest.count,
+  };
 }
 
 export function useCommits(): CommitStats {
