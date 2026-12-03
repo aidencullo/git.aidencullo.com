@@ -95,6 +95,8 @@ const LOADING_LINES = [
   'These fish have seen 55 commits in a day. Impressive.',
   'No koi were harmed fetching these commits.',
   'Koi pond loading… please hold your applause.',
+  "Aiden's doing laps while GitHub catches up…",
+  'The koi have a new lane mate…',
 ];
 
 function KoiFish({
@@ -119,6 +121,24 @@ function KoiFish({
   );
 }
 
+function Swimmer() {
+  return (
+    <svg viewBox="0 0 120 48" width="84" height="34" aria-hidden="true">
+      <line x1="34" y1="26" x2="12" y2="18" stroke="#f2c89b" strokeWidth="5" strokeLinecap="round" />
+      <line x1="34" y1="28" x2="14" y2="36" stroke="#f2c89b" strokeWidth="5" strokeLinecap="round" />
+      <ellipse cx="58" cy="24" rx="28" ry="9" fill="#f2c89b" />
+      <ellipse cx="48" cy="24" rx="14" ry="9" fill="#238636" />
+      <line x1="76" y1="22" x2="104" y2="10" stroke="#f2c89b" strokeWidth="5" strokeLinecap="round" />
+      <line x1="62" y1="26" x2="44" y2="38" stroke="#f2c89b" strokeWidth="5" strokeLinecap="round" />
+      <circle cx="88" cy="16" r="8" fill="#f2c89b" />
+      <path d="M80 14 a8 8 0 0 1 16 -1 l-1 -3 a8 8 0 0 0 -14 1 z" fill="#39d353" />
+      <circle cx="91" cy="15" r="1.4" fill="#0d1117" />
+      <path d="M104 6 q6 -2 8 3" stroke="#bae6fd" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+      <path d="M108 12 q5 0 6 4" stroke="#bae6fd" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function LoadingScreen() {
   const [line, setLine] = useState(0);
 
@@ -137,6 +157,9 @@ function LoadingScreen() {
         </span>
         <span className="koi koi-two">
           <KoiFish body="#fff7ed" patch="#f97316" tail="#fda4af" />
+        </span>
+        <span className="swimmer">
+          <Swimmer />
         </span>
         <span className="bubble bubble-one" />
         <span className="bubble bubble-two" />
