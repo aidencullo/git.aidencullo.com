@@ -1,9 +1,22 @@
+:root,
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --text: #e6edf3;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f6f8fa;
+  --text: #1f2328;
+  color-scheme: light;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: #0d1117;
-  color: #e6edf3;
+  background: var(--bg);
+  color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   min-height: 100vh;
   display: flex;
