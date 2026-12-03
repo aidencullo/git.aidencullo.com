@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import '../App.css';
 import { useCommits, type SourceStats } from '../hooks/useCommits';
 import TrendChart from './TrendChart';
+import VisitorCard from './VisitorCard';
 
 function RobotIcon() {
   return (
@@ -299,6 +300,7 @@ export default function Dashboard() {
 
   return (
     <div className="container">
+      <VisitorCard />
       <header className="profile-card">
         <div className="avatar"><RobotIcon /></div>
         <div className="profile-info">

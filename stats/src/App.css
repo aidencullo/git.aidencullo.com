@@ -495,3 +495,47 @@ h1, h2 {
   color: var(--green);
   font-weight: 600;
 }
+
+.visitor-card {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 20;
+  width: 180px;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.visitor-card h3 {
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--green);
+  margin: 0 0 0.4rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.visitor-line {
+  margin: 0.15rem 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted-2);
+}
+
+.visitor-line strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .visitor-card {
+    position: static;
+    width: auto;
+    margin: 0 0 1rem;
+    box-shadow: none;
+  }
+}

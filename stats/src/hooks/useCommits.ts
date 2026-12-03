@@ -77,7 +77,17 @@ function summarize(counts: Record<string, number> | undefined): SourceStats {
   const map = new Map(Object.entries(counts));
   const dates = [...map.keys()].sort().slice(-DAYS);
   const daily = dates.map(date => ({ date, count: map.get(date) ?? 0 }));
-  const todayDate = dates[dates.length - 1];
+  // GitHub counts contributions by UTC day, so after 7pm EST "today" is
+  // already tomorrow in UTC. Use Aiden's timezone (America/New_York) so
+  // the headline day matches his local day.
+  const nyToday = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/New_York',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+  const todayDate =
+    [...dates].reverse().find(d => d <= nyToday) ?? dates[dates.length - 1];
   const today = map.get(todayDate) ?? 0;
   const thisWeek = daily.slice(-7).reduce((s, d) => s + d.count, 0);
   const lastWeek = daily.slice(-14, -7).reduce((s, d) => s + d.count, 0);
@@ -89,10 +99,11 @@ function summarize(counts: Record<string, number> | undefined): SourceStats {
     .reduce((s, d) => s + d.count, 0);
 
   let streak = 0;
-  const reversed = [...daily].reverse();
-  const start = reversed[0].count === 0 ? 1 : 0;
-  for (let i = start; i < reversed.length; i++) {
-    if (reversed[i].count > 0) streak++;
+  const todayIdx = daily.findIndex(d => d.date === todayDate);
+  let i = todayIdx;
+  if (i >= 0 && daily[i].count === 0) i--;
+  for (; i >= 0; i--) {
+    if (daily[i].count > 0) streak++;
     else break;
   }
 
