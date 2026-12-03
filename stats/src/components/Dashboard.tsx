@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import '../App.css';
 import { useCommits, type SourceStats } from '../hooks/useCommits';
+import TrendChart from './TrendChart';
 
 function RobotIcon() {
   return (
@@ -335,6 +336,7 @@ export default function Dashboard() {
         </button>
       </header>
       <SourceChart title="GitHub" stats={github} />
+      <TrendChart daily={github.daily} />
     </div>
   );
 }

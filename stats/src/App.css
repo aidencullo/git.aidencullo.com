@@ -426,3 +426,72 @@ h1, h2 {
 .loading-text {
   margin: 0;
 }
+
+.trend-chart {
+  margin-top: 2.5rem;
+}
+
+.trend-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.trend-svg text {
+  fill: var(--muted);
+  font-size: 9px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.trend-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--muted-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.swatch-bar {
+  width: 10px;
+  height: 10px;
+  background: var(--green-dim);
+  border-radius: 2px;
+}
+
+.swatch-avg {
+  width: 14px;
+  border-top: 2px dashed #f0883e;
+}
+
+.swatch-trend {
+  width: 14px;
+  border-top: 2px solid var(--green-bright);
+}
+
+.swatch-proj {
+  width: 10px;
+  height: 10px;
+  border: 1px dashed var(--green);
+  border-radius: 2px;
+}
+
+.trend-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.trend-note strong {
+  color: var(--green);
+  font-weight: 600;
+}
