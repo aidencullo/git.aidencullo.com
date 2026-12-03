@@ -379,6 +379,7 @@ h1, h2 {
 
 .koi-one {
   top: 18px;
+  animation-delay: -3.5s;
 }
 
 .koi-two {
@@ -397,6 +398,7 @@ h1, h2 {
   top: 38px;
   display: block;
   animation: swimmer-swim 14s linear infinite;
+  animation-delay: -7s;
 }
 
 .swimmer svg {

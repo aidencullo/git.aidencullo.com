@@ -140,7 +140,9 @@ function Swimmer() {
 }
 
 function LoadingScreen() {
-  const [line, setLine] = useState(0);
+  const [line, setLine] = useState(() =>
+    Math.floor(Math.random() * LOADING_LINES.length),
+  );
 
   useEffect(() => {
     const timer = setInterval(() => {
