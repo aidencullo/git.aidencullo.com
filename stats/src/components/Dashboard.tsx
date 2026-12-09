@@ -264,6 +264,14 @@ function SourceChart({ title, stats }: { title: string; stats: SourceStats }) {
           <span className="stat-value">{stats.streak}</span>
           <span className="stat-label">day streak</span>
         </div>
+        <div className="stat">
+          <span className="stat-value">{stats.avgPerDay.toFixed(1)}</span>
+          <span className="stat-label">avg / day</span>
+        </div>
+        <div className="stat">
+          <span className="stat-value">{stats.longestStreak}</span>
+          <span className="stat-label">longest streak</span>
+        </div>
       </div>
 
       <div className="fun-facts">

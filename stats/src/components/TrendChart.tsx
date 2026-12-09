@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { DailyCount } from '../hooks/useCommits';
 
 const PROJECTION_DAYS = 7;
@@ -17,6 +18,7 @@ function addDays(date: string, days: number) {
 }
 
 export default function TrendChart({ daily }: { daily: DailyCount[] }) {
+  const [open, setOpen] = useState(false);
   if (daily.length < 2) return null;
 
   const n = daily.length;
@@ -82,7 +84,20 @@ export default function TrendChart({ daily }: { daily: DailyCount[] }) {
 
   return (
     <section className="trend-chart">
-      <h2>Trend &amp; forecast</h2>
+      <button
+        type="button"
+        className="trend-toggle"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls="trend-chart-body"
+      >
+        <span className="trend-chevron" aria-hidden="true">
+          {open ? '▾' : '▸'}
+        </span>
+        Trend &amp; forecast
+      </button>
+      {open && (
+        <div className="trend-chart-body" id="trend-chart-body">
       <svg
         className="trend-svg"
         viewBox={`0 0 ${W} ${H}`}
@@ -208,6 +223,8 @@ export default function TrendChart({ daily }: { daily: DailyCount[] }) {
         estimate, not a promise. Commits are spiky, so take it with a grain
         of salt.
       </p>
+        </div>
+      )}
     </section>
   );
 }

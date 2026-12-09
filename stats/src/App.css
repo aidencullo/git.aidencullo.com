@@ -279,6 +279,7 @@ h1, h2 {
 
 .stats-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 2rem;
 }
 
@@ -453,6 +454,38 @@ h1, h2 {
 
 .trend-chart {
   margin-top: 2.5rem;
+}
+
+.trend-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+
+.trend-toggle:hover {
+  color: var(--green);
+}
+
+.trend-chevron {
+  color: var(--green);
+  font-size: 0.85rem;
+}
+
+.trend-chart-body {
+  margin-top: 1.5rem;
 }
 
 .trend-svg {
