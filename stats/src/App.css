@@ -346,6 +346,21 @@ h1, h2 {
   font-size: 0.9rem;
 }
 
+.fade-in {
+  animation: fadeIn 420ms ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .loading-screen {
   display: flex;
   flex-direction: column;
@@ -354,6 +369,43 @@ h1, h2 {
   padding: 2rem 0;
   color: var(--muted);
   font-size: 0.9rem;
+  min-height: 60vh;
+  justify-content: center;
+}
+
+.loading-text {
+  margin: 0;
+  color: var(--muted-2);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.loading-fact {
+  width: 100%;
+  max-width: 520px;
+  margin-top: 0.5rem;
+}
+
+.fact-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 1rem;
+}
+
+.fact-label {
+  margin: 0 0 0.4rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fact-text {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.85rem;
+  line-height: 1.6;
 }
 
 .koi-pond {
