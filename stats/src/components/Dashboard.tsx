@@ -4,25 +4,6 @@ import { useCommits, type SourceStats } from '../hooks/useCommits';
 import TrendChart from './TrendChart';
 import VisitorCard from './VisitorCard';
 
-const FACTS = [
-  'Git was created by Linus Torvalds in 2005 to manage Linux kernel development.',
-  'The first commit in the Git project was made by Linus Torvalds in April 2005.',
-  'GitHub was founded in 2008 and was acquired by Microsoft in 2018.',
-  'The name "Git" is British slang for an unpleasant person — Torvalds joked he names projects after himself.',
-  'A Git SHA-1 commit hash is 40 hex characters long.',
-  'Git stores snapshots of your project, not just diffs between files.',
-  'The "octocat" is GitHub\'s mascot, created by designer Simon Oxley.',
-  'You can use `git reflog` to recover commits that seem lost after a reset.',
-  'The Linux kernel was the original reason Git was built to be fast and distributed.',
-  'GitHub launched Pull Requests as a core collaboration feature in 2008.',
-  'A Git branch is just a lightweight pointer to a commit.',
-  'The default branch name on GitHub changed from "master" to "main" in 2020.',
-];
-
-function pickFact() {
-  return FACTS[Math.floor(Math.random() * FACTS.length)];
-}
-
 function RobotIcon() {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
@@ -158,7 +139,7 @@ function Swimmer() {
   );
 }
 
-function LoadingScreen({ fact }: { fact: string }) {
+function LoadingScreen({ leaving }: { leaving: boolean }) {
   const [line, setLine] = useState(() =>
     Math.floor(Math.random() * LOADING_LINES.length),
   );
@@ -171,28 +152,27 @@ function LoadingScreen({ fact }: { fact: string }) {
   }, []);
 
   return (
-    <div className="container fade-in">
-      <div className="loading-screen" role="status" aria-live="polite">
-        <div className="koi-pond" aria-hidden="true">
-          <span className="koi koi-one">
-            <KoiFish />
-          </span>
-          <span className="koi koi-two">
-            <KoiFish body="#fff7ed" patch="#f97316" tail="#fda4af" />
-          </span>
-          <span className="swimmer">
-            <Swimmer />
-          </span>
-          <span className="bubble bubble-one" />
-          <span className="bubble bubble-two" />
-          <span className="bubble bubble-three" />
-        </div>
-        <p className="loading-text">{LOADING_LINES[line]}</p>
-        <div className="fact-card loading-fact" aria-label="Random software fact">
-          <p className="fact-label">Random Git/GitHub fact</p>
-          <p className="fact-text">{fact}</p>
-        </div>
+    <div
+      className={`loading-screen${leaving ? ' leaving' : ''}`}
+      role="status"
+      aria-live="polite"
+      aria-hidden={leaving}
+    >
+      <div className="koi-pond" aria-hidden="true">
+        <span className="koi koi-one">
+          <KoiFish />
+        </span>
+        <span className="koi koi-two">
+          <KoiFish body="#fff7ed" patch="#f97316" tail="#fda4af" />
+        </span>
+        <span className="swimmer">
+          <Swimmer />
+        </span>
+        <span className="bubble bubble-one" />
+        <span className="bubble bubble-two" />
+        <span className="bubble bubble-three" />
       </div>
+      <p className="loading-text">{LOADING_LINES[line]}</p>
     </div>
   );
 }
@@ -342,10 +322,17 @@ function SourceChart({ title, stats }: { title: string; stats: SourceStats }) {
 export default function Dashboard() {
   const { github, loading, error } = useCommits();
   const { theme, toggle } = useTheme();
-  const [fact] = useState(pickFact);
+  const [pondGone, setPondGone] = useState(false);
 
-  if (loading) return <LoadingScreen fact={fact} />;
-  if (error) return <div className="container fade-in"><div className="error">{error}</div></div>;
+  // Keep the pond mounted briefly after the data lands so it can fade
+  // out over the dashboard instead of vanishing in a hard swap.
+  useEffect(() => {
+    if (loading) return;
+    const timer = setTimeout(() => setPondGone(true), 600);
+    return () => clearTimeout(timer);
+  }, [loading]);
+
+  if (error) return <div className="error">{error}</div>;
 
   const dateLabel = github.todayDate
     ? new Date(`${github.todayDate}T00:00:00Z`).toLocaleDateString('en-US', {
@@ -358,7 +345,10 @@ export default function Dashboard() {
     : '';
 
   return (
-    <div className="container fade-in">
+    <>
+      {!pondGone && <LoadingScreen leaving={!loading} />}
+      {!loading && (
+    <div className="container">
       <VisitorCard />
       <header className="profile-card">
         <div className="avatar"><RobotIcon /></div>
@@ -399,5 +389,7 @@ export default function Dashboard() {
       <SourceChart title="GitHub" stats={github} />
       <TrendChart daily={github.daily} />
     </div>
+      )}
+    </>
   );
 }
